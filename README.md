@@ -1,4 +1,4 @@
-# Qraya · قراية
+# Qraya 
 
 **Turn your course PDFs into a tutor.** Upload a course, then ask it questions, get a summary, or quiz yourself. Every answer cites the page it comes from.
 
