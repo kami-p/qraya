@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qraya · study assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside id="sidebar">
+    <h1 class="logo">Qraya <span>قراية</span></h1>
+    <p class="tagline">Your courses, as a tutor.</p>
+
+    <label id="drop" class="drop">
+      <input id="file" type="file" accept="application/pdf" hidden>
+      <strong>+ Add a course</strong>
+      <small>Drop a PDF here or click</small>
+    </label>
+    <p id="upload-status" class="status" aria-live="polite"></p>
+
+    <h2 class="side-title">Courses</h2>
+    <ul id="courses"></ul>
+
+    <p id="health" class="health"></p>
+  </aside>
+
+  <main id="main">
+    <section id="empty" class="empty">
+      <h2>Add a course PDF to start</h2>
+      <p>Then ask it questions, get a summary, or quiz yourself. Answers cite the page they come from.</p>
+    </section>
+
+    <section id="workspace" hidden>
+      <header class="ws-head">
+        <h2 id="course-name"></h2>
+        <span id="course-meta" class="meta"></span>
+      </header>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="ask" role="tab">Ask</button>
+        <button class="tab" data-tab="summary" role="tab">Summary</button>
+        <button class="tab" data-tab="quiz" role="tab">Quiz</button>
+      </nav>
+
+      <div class="panel" id="panel-ask">
+        <div id="chat" class="chat"></div>
+        <form id="ask-form" class="ask-form">
+          <input id="question" placeholder="Ex : Comment convertir un nombre de la base 10 vers la base 2 ?" autocomplete="off" required>
+          <button type="submit">Ask</button>
+        </form>
+      </div>
+
+      <div class="panel" id="panel-summary" hidden>
+        <button id="summary-btn" class="primary">Summarize this course</button>
+        <p class="hint">Long courses are summarized part by part, so a local model can take a few minutes.</p>
+        <article id="summary" class="prose"></article>
+      </div>
+
+      <div class="panel" id="panel-quiz" hidden>
+        <form id="quiz-form" class="quiz-form">
+          <input id="quiz-topic" placeholder="Topic (optional), ex : complément à 2">
+          <select id="quiz-count">
+            <option>3</option><option selected>5</option><option>10</option>
+          </select>
+          <button type="submit" class="primary">New quiz</button>
+        </form>
+        <div id="quiz"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
